@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "appTitle": "SKai Fit",
+  "navPlans": "Plans",
+  "navProgress": "Progress",
+  "navProfile": "Profile",
+  "plansEmptyTitle": "No plans yet",
+  "plansEmptyBody": "Your training plans will appear here.",
+  "progressEmptyTitle": "No workouts yet",
+  "progressEmptyBody": "Your training history and records will appear here.",
+  "profileTitle": "Profile",
+  "profileBody": "Account settings will appear here."
+}

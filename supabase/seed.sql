@@ -1,0 +1,3 @@
+-- Local development data, loaded by `supabase db reset`. Never runs in production.
+-- Curated default exercises are added as a migration in phase 1, so that they
+-- also reach the cloud database.
