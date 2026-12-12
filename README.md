@@ -33,6 +33,10 @@ flutter run --dart-define-from-file=config/dev.json
 
 On an Android emulator, use `http://10.0.2.2:54321` as `SUPABASE_URL`.
 
+To run against the cloud project (EU), use `--dart-define-from-file=config/cloud.json`.
+It only contains public values: the project URL and the publishable key. Secret
+keys and the database password never go into the repository.
+
 ## Development workflow
 
 | Task | Command (in `app/`) |
