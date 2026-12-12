@@ -1,0 +1,9 @@
+# Supabase local CLI state
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# Editors and OS
+.DS_Store
+.idea/
+*.iml
