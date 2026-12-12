@@ -50,3 +50,5 @@ app.*.map.json
 # Local build-time configuration. Only the example is committed.
 /config/*.json
 !/config/example.json
+# The cloud config only holds public values (URL and publishable key).
+!/config/cloud.json
