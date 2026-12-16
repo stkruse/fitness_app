@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmEmailBody(String email) {
-    return 'We sent an email to $email. Enter the code from the email here, or open the link in it on your phone.';
+    return 'We sent an email to $email. Open the link in it to confirm your address, then sign in. If the email contains a code, you can enter it here instead.';
   }
 
   @override
@@ -119,7 +119,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String resetLinkSentBody(String email) {
-    return 'If an account exists for $email, you will receive an email shortly. Enter the code from the email here, or open the link in it on your phone.';
+    return 'If an account exists for $email, you will receive an email shortly. Open the link in it on your phone, or enter the code from the email here if it contains one.';
   }
 
   @override
@@ -225,4 +225,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authErrorInvalidCode =>
       'This code is wrong or has expired. Request a new email if needed.';
+
+  @override
+  String get alreadyConfirmedLink => 'Confirmed via the link? Sign in';
 }

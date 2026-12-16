@@ -99,7 +99,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String confirmEmailBody(String email) {
-    return 'Wir haben dir eine E-Mail an $email geschickt. Gib den Code aus der E-Mail hier ein oder öffne den Link darin auf deinem Handy.';
+    return 'Wir haben dir eine E-Mail an $email geschickt. Öffne den Link darin, um deine Adresse zu bestätigen, und melde dich danach an. Enthält die E-Mail einen Code, kannst du ihn stattdessen hier eingeben.';
   }
 
   @override
@@ -120,7 +120,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String resetLinkSentBody(String email) {
-    return 'Falls ein Konto für $email existiert, bekommst du gleich eine E-Mail. Gib den Code aus der E-Mail hier ein oder öffne den Link darin auf deinem Handy.';
+    return 'Falls ein Konto für $email existiert, bekommst du gleich eine E-Mail. Öffne den Link darin auf deinem Handy oder gib hier den Code ein, falls die E-Mail einen enthält.';
   }
 
   @override
@@ -227,4 +227,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get authErrorInvalidCode =>
       'Dieser Code ist falsch oder abgelaufen. Fordere bei Bedarf eine neue E-Mail an.';
+
+  @override
+  String get alreadyConfirmedLink => 'Per Link bestätigt? Zur Anmeldung';
 }

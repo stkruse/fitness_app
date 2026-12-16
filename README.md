@@ -80,6 +80,10 @@ dashboard:
 - Authentication > Emails: use `supabase/templates/confirmation.html` for
   "Confirm signup" and `supabase/templates/recovery.html` for "Reset password"
 
-Auth emails contain a code and a link. The code is entered in the app and works
+The custom templates need a custom SMTP server or the Pro plan. With the default
+templates, emails contain only the link: users confirm sign-up via the link and
+then sign in; the code field in the app is optional.
+
+With the custom templates, auth emails contain a code and a link. The code is entered in the app and works
 on every platform. The link opens the app on Android and iOS only; on desktop
 and the web the app does not request a deep link.

@@ -266,7 +266,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmEmailBody.
   ///
   /// In en, this message translates to:
-  /// **'We sent an email to {email}. Enter the code from the email here, or open the link in it on your phone.'**
+  /// **'We sent an email to {email}. Open the link in it to confirm your address, then sign in. If the email contains a code, you can enter it here instead.'**
   String confirmEmailBody(String email);
 
   /// No description provided for @backToSignIn.
@@ -302,7 +302,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetLinkSentBody.
   ///
   /// In en, this message translates to:
-  /// **'If an account exists for {email}, you will receive an email shortly. Enter the code from the email here, or open the link in it on your phone.'**
+  /// **'If an account exists for {email}, you will receive an email shortly. Open the link in it on your phone, or enter the code from the email here if it contains one.'**
   String resetLinkSentBody(String email);
 
   /// No description provided for @resetPasswordTitle.
@@ -490,6 +490,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code is wrong or has expired. Request a new email if needed.'**
   String get authErrorInvalidCode;
+
+  /// No description provided for @alreadyConfirmedLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed via the link? Sign in'**
+  String get alreadyConfirmedLink;
 }
 
 class _AppLocalizationsDelegate

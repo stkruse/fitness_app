@@ -35,7 +35,7 @@
   "haveAccountPrompt": "Already have an account?",
   "signInLink": "Sign in",
   "confirmEmailTitle": "Check your inbox",
-  "confirmEmailBody": "We sent an email to {email}. Enter the code from the email here, or open the link in it on your phone.",
+  "confirmEmailBody": "We sent an email to {email}. Open the link in it to confirm your address, then sign in. If the email contains a code, you can enter it here instead.",
   "@confirmEmailBody": {
     "placeholders": {
       "email": {
@@ -48,7 +48,7 @@
   "forgotPasswordSubtitle": "Enter your email and we will send you a code to choose a new password.",
   "sendResetLinkButton": "Send code",
   "resetLinkSentTitle": "Check your inbox",
-  "resetLinkSentBody": "If an account exists for {email}, you will receive an email shortly. Enter the code from the email here, or open the link in it on your phone.",
+  "resetLinkSentBody": "If an account exists for {email}, you will receive an email shortly. Open the link in it on your phone, or enter the code from the email here if it contains one.",
   "@resetLinkSentBody": {
     "placeholders": {
       "email": {
@@ -93,5 +93,6 @@
   "codeResent": "We sent you a new email.",
   "codeEmptyError": "Please enter the code.",
   "codeInvalidError": "The code consists of 6 to 10 digits.",
-  "authErrorInvalidCode": "This code is wrong or has expired. Request a new email if needed."
+  "authErrorInvalidCode": "This code is wrong or has expired. Request a new email if needed.",
+  "alreadyConfirmedLink": "Confirmed via the link? Sign in"
 }
