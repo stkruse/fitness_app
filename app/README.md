@@ -12,3 +12,11 @@ lib/
 └─ l10n/            # ARB translation files (en, de) and generated localizations
 test/               # Mirrors lib/
 ```
+
+## Authentication
+
+Email and password via Supabase Auth (`features/auth`). The session is kept in
+the platform's secure storage on mobile. Links in auth emails open the app via
+`skaifit://auth-callback` (configured in `AndroidManifest.xml` and `Info.plist`);
+`supabase_flutter` picks them up and the router reacts to the new auth status.
+Account deletion calls the `delete_own_account` database function.

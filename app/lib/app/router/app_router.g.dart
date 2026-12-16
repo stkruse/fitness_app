@@ -8,17 +8,17 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The app's router. Auth redirects are added together with the auth feature.
+/// The app's router. Redirects depend on the auth status.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
-/// The app's router. Auth redirects are added together with the auth feature.
+/// The app's router. Redirects depend on the auth status.
 
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// The app's router. Auth redirects are added together with the auth feature.
+  /// The app's router. Redirects depend on the auth status.
   AppRouterProvider._()
     : super(
         from: null,
@@ -52,4 +52,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'303a7003ad597d229c15b38fe026d3f80cc4b36c';
+String _$appRouterHash() => r'63be56835c28d22a1cac372fb7e26e7ae06cac26';

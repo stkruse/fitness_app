@@ -65,9 +65,9 @@ final class Error<T> extends Result<T> {
 
 /// Base type for all expected failures in the app.
 ///
-/// Features add their own subclasses where they need more detail.
+/// Features add their own `final` subclasses where they need more detail.
 @immutable
-sealed class Failure {
+abstract base class Failure {
   const new(this.message);
 
   /// A technical description for logs. Not shown to users.
@@ -83,15 +83,8 @@ sealed class Failure {
   int get hashCode => Object.hash(runtimeType, message);
 
   @override
-  String toString() => '$_name($message)';
-
-  String get _name => switch (this) {
-    NetworkFailure() => 'NetworkFailure',
-    UnauthorizedFailure() => 'UnauthorizedFailure',
-    NotFoundFailure() => 'NotFoundFailure',
-    ValidationFailure() => 'ValidationFailure',
-    UnexpectedFailure() => 'UnexpectedFailure',
-  };
+  // The type name is only used in logs, never shown to users.
+  String toString() => '$runtimeType($message)';
 }
 
 /// The device has no connection or the backend is unreachable.

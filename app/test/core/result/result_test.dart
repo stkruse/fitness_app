@@ -35,6 +35,18 @@ void main() {
       );
     });
 
+    test('compares by value', () {
+      expect(success, const Success<int>(2));
+      expect(success.hashCode, const Success<int>(2).hashCode);
+      expect(error, const Error<int>(NetworkFailure('offline')));
+      expect(
+        error.hashCode,
+        const Error<int>(NetworkFailure('offline')).hashCode,
+      );
+      expect(success.toString(), 'Success(2)');
+      expect(error.toString(), 'Error(NetworkFailure(offline))');
+    });
+
     test('valueOrNull returns the value or null', () {
       expect(success.valueOrNull, 2);
       expect(error.valueOrNull, isNull);
@@ -46,6 +58,13 @@ void main() {
       expect(
         const ValidationFailure('too short'),
         const ValidationFailure('too short'),
+      );
+    });
+
+    test('has a matching hash code', () {
+      expect(
+        const ValidationFailure('x').hashCode,
+        const ValidationFailure('x').hashCode,
       );
     });
 

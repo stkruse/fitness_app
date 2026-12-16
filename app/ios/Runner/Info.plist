@@ -66,5 +66,20 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>de.stkruse.skaifit.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>skaifit</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

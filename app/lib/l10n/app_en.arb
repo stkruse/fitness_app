@@ -9,5 +9,81 @@
   "progressEmptyTitle": "No workouts yet",
   "progressEmptyBody": "Your training history and records will appear here.",
   "profileTitle": "Profile",
-  "profileBody": "Account settings will appear here."
+  "profileBody": "Signed in as {email}",
+  "@profileBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "newPasswordLabel": "New password",
+  "confirmPasswordLabel": "Repeat password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signInTitle": "Welcome back",
+  "signInSubtitle": "Sign in to continue your training.",
+  "signInButton": "Sign in",
+  "forgotPasswordLink": "Forgot password?",
+  "noAccountPrompt": "No account yet?",
+  "createAccountLink": "Create account",
+  "signUpTitle": "Create account",
+  "signUpSubtitle": "Plan your workouts and track your progress.",
+  "signUpButton": "Create account",
+  "haveAccountPrompt": "Already have an account?",
+  "signInLink": "Sign in",
+  "confirmEmailTitle": "Check your inbox",
+  "confirmEmailBody": "We sent a confirmation link to {email}. Open it on this device to activate your account.",
+  "@confirmEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backToSignIn": "Back to sign in",
+  "forgotPasswordTitle": "Reset password",
+  "forgotPasswordSubtitle": "Enter your email and we will send you a link to choose a new password.",
+  "sendResetLinkButton": "Send link",
+  "resetLinkSentTitle": "Link sent",
+  "resetLinkSentBody": "If an account exists for {email}, you will receive an email with a link shortly.",
+  "@resetLinkSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPasswordTitle": "Choose a new password",
+  "resetPasswordButton": "Save password",
+  "passwordUpdated": "Your password has been changed.",
+  "signOutButton": "Sign out",
+  "deleteAccountButton": "Delete account",
+  "deleteAccountDialogTitle": "Delete account?",
+  "deleteAccountDialogBody": "Your account, plans and training history will be deleted permanently. This cannot be undone.",
+  "deleteAccountConfirm": "Delete permanently",
+  "cancel": "Cancel",
+  "emailEmptyError": "Please enter your email.",
+  "emailInvalidError": "Please enter a valid email.",
+  "passwordEmptyError": "Please enter a password.",
+  "passwordTooShortError": "Use at least {minLength} characters.",
+  "@passwordTooShortError": {
+    "placeholders": {
+      "minLength": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordMismatchError": "The passwords do not match.",
+  "authErrorInvalidCredentials": "Email or password is incorrect.",
+  "authErrorEmailNotConfirmed": "Please confirm your email first. Check your inbox.",
+  "authErrorEmailAlreadyRegistered": "An account with this email already exists.",
+  "authErrorWeakPassword": "This password is too weak or has appeared in a data breach. Please choose another.",
+  "authErrorSamePassword": "The new password must differ from the old one.",
+  "authErrorRateLimited": "Too many attempts. Please wait a moment and try again.",
+  "authErrorSessionExpired": "Your session has expired. Please sign in again.",
+  "authErrorNetwork": "No connection. Please check your internet and try again.",
+  "authErrorUnknown": "Something went wrong. Please try again."
 }
