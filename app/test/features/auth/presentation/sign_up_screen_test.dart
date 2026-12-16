@@ -66,6 +66,17 @@ void main() {
     expect(auth.calls.last, 'verifySignUpCode:alice@example.com:123456');
   });
 
+  testWidgets('offers to sign in after confirming via the link', (
+    tester,
+  ) async {
+    await tester.pumpApp(const SignUpScreen(), authRepository: auth);
+    await fillForm(tester);
+    await tester.tap(submit());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Confirmed via the link? Sign in'), findsOneWidget);
+  });
+
   testWidgets('rejects codes that are not 6 to 10 digits', (tester) async {
     await tester.pumpApp(const SignUpScreen(), authRepository: auth);
     await fillForm(tester);

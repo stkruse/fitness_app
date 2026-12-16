@@ -76,6 +76,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         onSubmit: (code) =>
             controller.verifySignUpCode(email: sentTo, code: code),
         onResend: () => controller.resendSignUpCode(sentTo),
+        signInLabel: l10n.alreadyConfirmedLink,
       );
     }
 

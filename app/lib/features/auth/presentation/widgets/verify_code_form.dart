@@ -12,8 +12,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks for the code from an auth email.
 ///
-/// Works on every platform. On Android and iOS the link in the same email
-/// opens the app instead, so entering the code is optional there.
+/// Entering the code is optional: the code only appears in emails that use
+/// the custom templates in `supabase/templates/`. With the default templates
+/// the user confirms via the link and then signs in.
 class VerifyCodeForm extends ConsumerStatefulWidget {
   const new({
     required this.title,
@@ -21,6 +22,7 @@ class VerifyCodeForm extends ConsumerStatefulWidget {
     required this.submitLabel,
     required this.onSubmit,
     this.onResend,
+    this.signInLabel,
     super.key,
   });
 
@@ -30,6 +32,9 @@ class VerifyCodeForm extends ConsumerStatefulWidget {
 
   /// Verifies the code. Navigation on success is left to the router.
   final Future<Result<void>> Function(String code) onSubmit;
+
+  /// Label of the link back to sign-in. Defaults to "Back to sign in".
+  final String? signInLabel;
 
   /// Sends the email again. Hidden when `null`.
   final Future<Result<void>> Function()? onResend;
@@ -105,7 +110,7 @@ class _VerifyCodeFormState extends ConsumerState<VerifyCodeForm> {
           ),
         TextButton(
           onPressed: () => context.go(AppRoutes.signIn),
-          child: Text(l10n.backToSignIn),
+          child: Text(widget.signInLabel ?? l10n.backToSignIn),
         ),
       ],
     );
