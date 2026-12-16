@@ -5,12 +5,22 @@ abstract final class CredentialsValidator {
   /// Must match the `minimum_password_length` of the Supabase project.
   static const minPasswordLength = 10;
 
+  /// Email codes have 6 digits by default; Supabase allows up to 10.
+  static final _codePattern = RegExp(r'^\d{6,10}$');
+
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   static EmailError? validateEmail(String email) {
     final value = email.trim();
     if (value.isEmpty) return EmailError.empty;
     if (!_emailPattern.hasMatch(value)) return EmailError.invalid;
+    return null;
+  }
+
+  static CodeError? validateCode(String code) {
+    final value = code.trim();
+    if (value.isEmpty) return CodeError.empty;
+    if (!_codePattern.hasMatch(value)) return CodeError.invalid;
     return null;
   }
 
@@ -29,3 +39,5 @@ abstract final class CredentialsValidator {
 enum EmailError { empty, invalid }
 
 enum PasswordError { empty, tooShort, mismatch }
+
+enum CodeError { empty, invalid }

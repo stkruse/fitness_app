@@ -48,7 +48,7 @@ void main() {
     expect(auth.calls, isEmpty);
   });
 
-  testWidgets('asks to confirm the email after sign-up', (tester) async {
+  testWidgets('asks for the code from the email after sign-up', (tester) async {
     await tester.pumpApp(const SignUpScreen(), authRepository: auth);
 
     await fillForm(tester);
@@ -58,6 +58,60 @@ void main() {
     expect(auth.calls, ['signUp:alice@example.com']);
     expect(find.text('Check your inbox'), findsOneWidget);
     expect(find.textContaining('alice@example.com'), findsOneWidget);
+
+    await tester.enterText(field('Code from the email'), '123456');
+    await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
+    await tester.pumpAndSettle();
+
+    expect(auth.calls.last, 'verifySignUpCode:alice@example.com:123456');
+  });
+
+  testWidgets('rejects codes that are not 6 to 10 digits', (tester) async {
+    await tester.pumpApp(const SignUpScreen(), authRepository: auth);
+    await fillForm(tester);
+    await tester.tap(submit());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(field('Code from the email'), '123');
+    await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
+    await tester.pump();
+
+    expect(find.text('The code consists of 6 to 10 digits.'), findsOneWidget);
+    expect(auth.calls, ['signUp:alice@example.com']);
+  });
+
+  testWidgets('shows when the code is wrong', (tester) async {
+    auth.verifySignUpCodeResult = const Error(
+      AuthFailure(AuthFailureReason.invalidCode),
+    );
+    await tester.pumpApp(const SignUpScreen(), authRepository: auth);
+    await fillForm(tester);
+    await tester.tap(submit());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(field('Code from the email'), '000000');
+    await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'This code is wrong or has expired. Request a new email if needed.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('sends the confirmation email again', (tester) async {
+    await tester.pumpApp(const SignUpScreen(), authRepository: auth);
+    await fillForm(tester);
+    await tester.tap(submit());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Send email again'));
+    await tester.pumpAndSettle();
+
+    expect(auth.calls.last, 'resendSignUpCode:alice@example.com');
+    expect(find.text('We sent you a new email.'), findsOneWidget);
   });
 
   testWidgets('shows when the email is already registered', (tester) async {

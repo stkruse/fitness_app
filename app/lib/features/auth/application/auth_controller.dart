@@ -27,6 +27,20 @@ class AuthController extends _$AuthController {
     required String password,
   }) => _run(() => _repository.signUp(email: email, password: password));
 
+  Future<Result<AppUser>> verifySignUpCode({
+    required String email,
+    required String code,
+  }) => _run(() => _repository.verifySignUpCode(email: email, code: code));
+
+  Future<Result<void>> resendSignUpCode(String email) =>
+      _run(() => _repository.resendSignUpCode(email));
+
+  Future<Result<void>> verifyPasswordResetCode({
+    required String email,
+    required String code,
+  }) =>
+      _run(() => _repository.verifyPasswordResetCode(email: email, code: code));
+
   Future<Result<void>> sendPasswordResetEmail(String email) =>
       _run(() => _repository.sendPasswordResetEmail(email));
 

@@ -78,6 +78,32 @@ final class SupabaseAuthRepository implements AuthRepository {
   });
 
   @override
+  Future<Result<AppUser>> verifySignUpCode({
+    required String email,
+    required String code,
+  }) => _guard(() async {
+    final response = await _auth.verifyOTP(
+      email: email.trim(),
+      token: code.trim(),
+      type: supabase.OtpType.signup,
+    );
+    final user = response.user;
+    if (user == null) {
+      throw const supabase.AuthException('Verification returned no user');
+    }
+    return _toAppUser(user);
+  });
+
+  @override
+  Future<Result<void>> resendSignUpCode(String email) => _guard(
+    () => _auth.resend(
+      email: email.trim(),
+      type: supabase.OtpType.signup,
+      emailRedirectTo: redirectUrl,
+    ),
+  );
+
+  @override
   Future<Result<AppUser>> signIn({
     required String email,
     required String password,
@@ -97,6 +123,26 @@ final class SupabaseAuthRepository implements AuthRepository {
   Future<Result<void>> sendPasswordResetEmail(String email) => _guard(
     () => _auth.resetPasswordForEmail(email.trim(), redirectTo: redirectUrl),
   );
+
+  @override
+  Future<Result<void>> verifyPasswordResetCode({
+    required String email,
+    required String code,
+  }) => _guard(() async {
+    // Mark the recovery before the session arrives, so that listeners never
+    // see a plain signed-in status in between.
+    _isRecoveringPassword = true;
+    try {
+      await _auth.verifyOTP(
+        email: email.trim(),
+        token: code.trim(),
+        type: supabase.OtpType.recovery,
+      );
+    } on Object {
+      _isRecoveringPassword = false;
+      rethrow;
+    }
+  });
 
   @override
   Future<Result<void>> updatePassword(String newPassword) => _guard(() async {
@@ -149,6 +195,7 @@ AuthFailureReason mapAuthException(supabase.AuthException exception) {
   }
   return switch (exception.code) {
     'invalid_credentials' => AuthFailureReason.invalidCredentials,
+    'otp_expired' => AuthFailureReason.invalidCode,
     'email_not_confirmed' => AuthFailureReason.emailNotConfirmed,
     'user_already_exists' ||
     'email_exists' => AuthFailureReason.emailAlreadyRegistered,

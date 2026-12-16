@@ -53,7 +53,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'54953b0c8322a8450d60a2259f1a7cc1741046e2';
+String _$authControllerHash() => r'b98cc7914352ba8dbc3d7d42e86d10a4576e00e5';
 
 /// Runs auth actions for the screens and tracks whether one is in progress.
 ///

@@ -49,6 +49,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(supabase.UserAttributes());
+    registerFallbackValue(supabase.OtpType.signup);
   });
 
   setUp(() {
@@ -182,6 +183,110 @@ void main() {
     expect(result, isA<Success<void>>());
     verify(() => auth.resetPasswordForEmail('a@b.de', redirectTo: _redirectUrl))
         .called(1);
+  });
+
+  group('codes', () {
+    test(
+      'verifySignUpCode verifies a signup OTP and returns the user',
+      () async {
+        when(
+          () => auth.verifyOTP(
+            email: any(named: 'email'),
+            token: any(named: 'token'),
+            type: any(named: 'type'),
+          ),
+        ).thenAnswer((_) async => supabase.AuthResponse(session: _session()));
+
+        final result = await repository.verifySignUpCode(
+          email: ' alice@example.com ',
+          code: ' 123456 ',
+        );
+
+        expect(result, const Success(_appUser));
+        verify(
+          () => auth.verifyOTP(
+            email: 'alice@example.com',
+            token: '123456',
+            type: supabase.OtpType.signup,
+          ),
+        ).called(1);
+      },
+    );
+
+    test('resendSignUpCode resends with the redirect URL', () async {
+      when(
+        () => auth.resend(
+          email: any(named: 'email'),
+          type: any(named: 'type'),
+          emailRedirectTo: any(named: 'emailRedirectTo'),
+        ),
+      ).thenAnswer((_) async => supabase.ResendResponse());
+
+      final result = await repository.resendSignUpCode('alice@example.com');
+
+      expect(result, isA<Success<void>>());
+      verify(
+        () => auth.resend(
+          email: 'alice@example.com',
+          type: supabase.OtpType.signup,
+          emailRedirectTo: _redirectUrl,
+        ),
+      ).called(1);
+    });
+
+    test('a verified reset code starts password recovery', () async {
+      when(() => auth.currentUser).thenReturn(_user());
+      when(
+        () => auth.verifyOTP(
+          email: any(named: 'email'),
+          token: any(named: 'token'),
+          type: any(named: 'type'),
+        ),
+      ).thenAnswer((_) async => supabase.AuthResponse(session: _session()));
+
+      final result = await repository.verifyPasswordResetCode(
+        email: 'alice@example.com',
+        code: '123456',
+      );
+
+      expect(result, isA<Success<void>>());
+      expect(repository.currentStatus, const PasswordRecovery(_appUser));
+      verify(
+        () => auth.verifyOTP(
+          email: 'alice@example.com',
+          token: '123456',
+          type: supabase.OtpType.recovery,
+        ),
+      ).called(1);
+    });
+
+    test('a wrong reset code keeps the user signed out', () async {
+      when(() => auth.currentUser).thenReturn(null);
+      when(
+        () => auth.verifyOTP(
+          email: any(named: 'email'),
+          token: any(named: 'token'),
+          type: any(named: 'type'),
+        ),
+      ).thenThrow(
+        const supabase.AuthApiException(
+          'Token has expired or is invalid',
+          code: 'otp_expired',
+        ),
+      );
+
+      final result = await repository.verifyPasswordResetCode(
+        email: 'alice@example.com',
+        code: '000000',
+      );
+
+      expect(
+        result,
+        const Error<void>(AuthFailure(AuthFailureReason.invalidCode)),
+      );
+      when(() => auth.currentUser).thenReturn(_user());
+      expect(repository.currentStatus, const SignedIn(_appUser));
+    });
   });
 
   group('deleteAccount', () {

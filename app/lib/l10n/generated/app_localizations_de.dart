@@ -99,7 +99,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String confirmEmailBody(String email) {
-    return 'Wir haben einen Bestätigungslink an $email geschickt. Öffne ihn auf diesem Gerät, um dein Konto zu aktivieren.';
+    return 'Wir haben dir eine E-Mail an $email geschickt. Gib den Code aus der E-Mail hier ein oder öffne den Link darin auf deinem Handy.';
   }
 
   @override
@@ -110,17 +110,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get forgotPasswordSubtitle =>
-      'Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort wählst.';
+      'Gib deine E-Mail-Adresse ein. Wir schicken dir einen Code, mit dem du ein neues Passwort wählst.';
 
   @override
-  String get sendResetLinkButton => 'Link senden';
+  String get sendResetLinkButton => 'Code senden';
 
   @override
-  String get resetLinkSentTitle => 'Link verschickt';
+  String get resetLinkSentTitle => 'Prüfe dein Postfach';
 
   @override
   String resetLinkSentBody(String email) {
-    return 'Falls ein Konto für $email existiert, bekommst du gleich eine E-Mail mit einem Link.';
+    return 'Falls ein Konto für $email existiert, bekommst du gleich eine E-Mail. Gib den Code aus der E-Mail hier ein oder öffne den Link darin auf deinem Handy.';
   }
 
   @override
@@ -202,4 +202,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get authErrorUnknown =>
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get codeLabel => 'Code aus der E-Mail';
+
+  @override
+  String get confirmCodeButton => 'Bestätigen';
+
+  @override
+  String get continueButton => 'Weiter';
+
+  @override
+  String get resendCodeButton => 'E-Mail erneut senden';
+
+  @override
+  String get codeResent => 'Wir haben dir eine neue E-Mail geschickt.';
+
+  @override
+  String get codeEmptyError => 'Bitte gib den Code ein.';
+
+  @override
+  String get codeInvalidError => 'Der Code besteht aus 6 bis 10 Ziffern.';
+
+  @override
+  String get authErrorInvalidCode =>
+      'Dieser Code ist falsch oder abgelaufen. Fordere bei Bedarf eine neue E-Mail an.';
 }

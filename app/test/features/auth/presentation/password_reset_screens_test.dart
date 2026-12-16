@@ -17,15 +17,24 @@ void main() {
   Finder field(String label) => find.widgetWithText(TextFormField, label);
 
   group('ForgotPasswordScreen', () {
-    testWidgets('sends the link and confirms it', (tester) async {
+    testWidgets('sends the email and verifies the code', (tester) async {
       await tester.pumpApp(const ForgotPasswordScreen(), authRepository: auth);
 
       await tester.enterText(field('Email'), 'alice@example.com');
-      await tester.tap(find.widgetWithText(FilledButton, 'Send link'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
       await tester.pumpAndSettle();
 
       expect(auth.calls, ['sendPasswordResetEmail:alice@example.com']);
-      expect(find.text('Link sent'), findsOneWidget);
+      expect(find.text('Check your inbox'), findsOneWidget);
+
+      await tester.enterText(field('Code from the email'), '654321');
+      await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+      await tester.pumpAndSettle();
+
+      expect(
+        auth.calls.last,
+        'verifyPasswordResetCode:alice@example.com:654321',
+      );
     });
 
     testWidgets('shows rate limit errors', (tester) async {
@@ -35,7 +44,7 @@ void main() {
       await tester.pumpApp(const ForgotPasswordScreen(), authRepository: auth);
 
       await tester.enterText(field('Email'), 'alice@example.com');
-      await tester.tap(find.widgetWithText(FilledButton, 'Send link'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
       await tester.pumpAndSettle();
 
       expect(

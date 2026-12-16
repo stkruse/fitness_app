@@ -1,16 +1,15 @@
-import 'package:fitness_app/app/router/app_routes.dart';
 import 'package:fitness_app/app/theme/app_tokens.dart';
 import 'package:fitness_app/core/result/result.dart';
 import 'package:fitness_app/features/auth/application/auth_controller.dart';
 import 'package:fitness_app/features/auth/presentation/auth_messages.dart';
 import 'package:fitness_app/features/auth/presentation/widgets/auth_fields.dart';
 import 'package:fitness_app/features/auth/presentation/widgets/auth_form_layout.dart';
+import 'package:fitness_app/features/auth/presentation/widgets/verify_code_form.dart';
 import 'package:fitness_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Requests a password reset email.
+/// Requests a password reset email, then asks for the code from it.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -57,16 +56,16 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final sentTo = _sentTo;
 
     if (sentTo != null) {
-      return AuthFormLayout(
+      final controller = ref.read(authControllerProvider.notifier);
+      // A verified code switches the auth status to password recovery,
+      // and the router opens the screen for the new password.
+      return VerifyCodeForm(
         title: l10n.resetLinkSentTitle,
-        subtitle: l10n.resetLinkSentBody(sentTo),
-        showBackButton: true,
-        children: [
-          FilledButton(
-            onPressed: () => context.go(AppRoutes.signIn),
-            child: Text(l10n.backToSignIn),
-          ),
-        ],
+        message: l10n.resetLinkSentBody(sentTo),
+        submitLabel: l10n.continueButton,
+        onSubmit: (code) =>
+            controller.verifyPasswordResetCode(email: sentTo, code: code),
+        onResend: () => controller.sendPasswordResetEmail(sentTo),
       );
     }
 

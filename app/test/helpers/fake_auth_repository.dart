@@ -23,7 +23,10 @@ final class FakeAuthRepository implements AuthRepository {
   Result<SignUpOutcome> signUpResult = const Success(
     SignUpOutcome.confirmationRequired,
   );
+  Result<AppUser> verifySignUpCodeResult = const Success(testUser);
+  Result<void> resendSignUpCodeResult = const Success(null);
   Result<void> sendPasswordResetResult = const Success(null);
+  Result<void> verifyPasswordResetCodeResult = const Success(null);
   Result<void> updatePasswordResult = const Success(null);
   Result<void> signOutResult = const Success(null);
   Result<void> deleteAccountResult = const Success(null);
@@ -62,6 +65,39 @@ final class FakeAuthRepository implements AuthRepository {
     calls.add('signUp:$email');
     await delay();
     return signUpResult;
+  }
+
+  @override
+  Future<Result<AppUser>> verifySignUpCode({
+    required String email,
+    required String code,
+  }) async {
+    calls.add('verifySignUpCode:$email:$code');
+    await delay();
+    if (verifySignUpCodeResult case Success(:final value)) {
+      emit(SignedIn(value));
+    }
+    return verifySignUpCodeResult;
+  }
+
+  @override
+  Future<Result<void>> resendSignUpCode(String email) async {
+    calls.add('resendSignUpCode:$email');
+    await delay();
+    return resendSignUpCodeResult;
+  }
+
+  @override
+  Future<Result<void>> verifyPasswordResetCode({
+    required String email,
+    required String code,
+  }) async {
+    calls.add('verifyPasswordResetCode:$email:$code');
+    await delay();
+    if (verifyPasswordResetCodeResult is Success) {
+      emit(const PasswordRecovery(testUser));
+    }
+    return verifyPasswordResetCodeResult;
   }
 
   @override
