@@ -6,13 +6,14 @@ import 'package:fitness_app/features/auth/domain/auth_repository.dart';
 import 'package:fitness_app/features/auth/presentation/auth_messages.dart';
 import 'package:fitness_app/features/auth/presentation/widgets/auth_fields.dart';
 import 'package:fitness_app/features/auth/presentation/widgets/auth_form_layout.dart';
+import 'package:fitness_app/features/auth/presentation/widgets/verify_code_form.dart';
 import 'package:fitness_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Registration with email and password. When the email must be confirmed
-/// first, the screen switches to a "check your inbox" message.
+/// first, the screen asks for the code from the confirmation email.
 class SignUpScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -67,15 +68,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final sentTo = _confirmationSentTo;
 
     if (sentTo != null) {
-      return AuthFormLayout(
+      final controller = ref.read(authControllerProvider.notifier);
+      return VerifyCodeForm(
         title: l10n.confirmEmailTitle,
-        subtitle: l10n.confirmEmailBody(sentTo),
-        children: [
-          FilledButton(
-            onPressed: () => context.go(AppRoutes.signIn),
-            child: Text(l10n.backToSignIn),
-          ),
-        ],
+        message: l10n.confirmEmailBody(sentTo),
+        submitLabel: l10n.confirmCodeButton,
+        onSubmit: (code) =>
+            controller.verifySignUpCode(email: sentTo, code: code),
+        onResend: () => controller.resendSignUpCode(sentTo),
       );
     }
 

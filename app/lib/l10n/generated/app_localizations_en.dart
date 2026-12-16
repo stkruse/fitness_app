@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmEmailBody(String email) {
-    return 'We sent a confirmation link to $email. Open it on this device to activate your account.';
+    return 'We sent an email to $email. Enter the code from the email here, or open the link in it on your phone.';
   }
 
   @override
@@ -109,17 +109,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPasswordSubtitle =>
-      'Enter your email and we will send you a link to choose a new password.';
+      'Enter your email and we will send you a code to choose a new password.';
 
   @override
-  String get sendResetLinkButton => 'Send link';
+  String get sendResetLinkButton => 'Send code';
 
   @override
-  String get resetLinkSentTitle => 'Link sent';
+  String get resetLinkSentTitle => 'Check your inbox';
 
   @override
   String resetLinkSentBody(String email) {
-    return 'If an account exists for $email, you will receive an email with a link shortly.';
+    return 'If an account exists for $email, you will receive an email shortly. Enter the code from the email here, or open the link in it on your phone.';
   }
 
   @override
@@ -200,4 +200,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get codeLabel => 'Code from the email';
+
+  @override
+  String get confirmCodeButton => 'Confirm';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get resendCodeButton => 'Send email again';
+
+  @override
+  String get codeResent => 'We sent you a new email.';
+
+  @override
+  String get codeEmptyError => 'Please enter the code.';
+
+  @override
+  String get codeInvalidError => 'The code consists of 6 to 10 digits.';
+
+  @override
+  String get authErrorInvalidCode =>
+      'This code is wrong or has expired. Request a new email if needed.';
 }

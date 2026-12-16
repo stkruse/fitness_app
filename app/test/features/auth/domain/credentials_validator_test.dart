@@ -22,6 +22,23 @@ void main() {
     }
   });
 
+  group('validateCode', () {
+    test('accepts 6 to 10 digits, ignoring surrounding spaces', () {
+      expect(CredentialsValidator.validateCode('123456'), isNull);
+      expect(CredentialsValidator.validateCode(' 1234567890 '), isNull);
+    });
+
+    test('rejects empty input', () {
+      expect(CredentialsValidator.validateCode(''), CodeError.empty);
+    });
+
+    for (final code in ['12345', '12345678901', '12a456']) {
+      test('rejects "$code"', () {
+        expect(CredentialsValidator.validateCode(code), CodeError.invalid);
+      });
+    }
+  });
+
   group('validatePassword', () {
     test('rejects empty input', () {
       expect(CredentialsValidator.validatePassword(''), PasswordError.empty);

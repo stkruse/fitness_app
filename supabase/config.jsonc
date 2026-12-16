@@ -282,13 +282,18 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Emails contain a code for the app (works on every platform) and a link
+      // that opens the app on Android and iOS. Mirror these in the dashboard.
+      "template": {
+        "confirmation": {
+          "subject": "Dein SKai Fit Bestätigungscode",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Dein SKai Fit Code zum Zurücksetzen",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {

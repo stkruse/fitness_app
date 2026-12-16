@@ -26,13 +26,31 @@ abstract interface class AuthRepository {
     required String password,
   });
 
+  /// Confirms the email address with the code from the sign-up email and
+  /// signs the user in.
+  Future<Result<AppUser>> verifySignUpCode({
+    required String email,
+    required String code,
+  });
+
+  /// Sends the sign-up confirmation email again.
+  Future<Result<void>> resendSignUpCode(String email);
+
   Future<Result<AppUser>> signIn({
     required String email,
     required String password,
   });
 
-  /// Sends an email with a link that opens the app to choose a new password.
+  /// Sends an email with a code (and, on mobile, a link that opens the app)
+  /// to choose a new password.
   Future<Result<void>> sendPasswordResetEmail(String email);
+
+  /// Verifies the code from the password reset email. On success the status
+  /// changes to `PasswordRecovery` until a new password is set.
+  Future<Result<void>> verifyPasswordResetCode({
+    required String email,
+    required String code,
+  });
 
   /// Sets a new password for the signed-in user.
   Future<Result<void>> updatePassword(String newPassword);

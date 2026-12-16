@@ -3,6 +3,7 @@ import 'package:fitness_app/core/result/result.dart';
 /// Why an authentication request failed.
 enum AuthFailureReason {
   invalidCredentials,
+  invalidCode,
   emailNotConfirmed,
   emailAlreadyRegistered,
   weakPassword,

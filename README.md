@@ -72,5 +72,14 @@ supabase db push   # applies supabase/migrations to the cloud database
 ```
 
 Auth settings in `supabase/config.jsonc` only apply locally. Mirror them in the
-dashboard (minimum password length 10, email confirmation on, leaked password
-protection on, redirect URL `skaifit://auth-callback`).
+dashboard:
+
+- Authentication > Sign In / Providers > Email: minimum password length 10,
+  confirm email on, leaked password protection on
+- Authentication > URL Configuration > Redirect URLs: `skaifit://auth-callback`
+- Authentication > Emails: use `supabase/templates/confirmation.html` for
+  "Confirm signup" and `supabase/templates/recovery.html` for "Reset password"
+
+Auth emails contain a code and a link. The code is entered in the app and works
+on every platform. The link opens the app on Android and iOS only; on desktop
+and the web the app does not request a deep link.

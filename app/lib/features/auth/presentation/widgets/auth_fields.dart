@@ -28,6 +28,33 @@ class EmailField extends StatelessWidget {
   }
 }
 
+/// Input for the numeric code from an auth email.
+class CodeField extends StatelessWidget {
+  const new({required this.controller, this.onSubmitted, super.key});
+
+  final TextEditingController controller;
+  final VoidCallback? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(labelText: l10n.codeLabel),
+      keyboardType: TextInputType.number,
+      textInputAction: TextInputAction.done,
+      autofillHints: const [AutofillHints.oneTimeCode],
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(10),
+      ],
+      onFieldSubmitted: (_) => onSubmitted?.call(),
+      validator: (value) =>
+          l10n.codeErrorMessage(CredentialsValidator.validateCode(value ?? '')),
+    );
+  }
+}
+
 /// Password input with a visibility toggle.
 ///
 /// With [validateStrength], the password must meet the password policy

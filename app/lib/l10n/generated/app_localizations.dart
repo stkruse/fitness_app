@@ -266,7 +266,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmEmailBody.
   ///
   /// In en, this message translates to:
-  /// **'We sent a confirmation link to {email}. Open it on this device to activate your account.'**
+  /// **'We sent an email to {email}. Enter the code from the email here, or open the link in it on your phone.'**
   String confirmEmailBody(String email);
 
   /// No description provided for @backToSignIn.
@@ -284,25 +284,25 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email and we will send you a link to choose a new password.'**
+  /// **'Enter your email and we will send you a code to choose a new password.'**
   String get forgotPasswordSubtitle;
 
   /// No description provided for @sendResetLinkButton.
   ///
   /// In en, this message translates to:
-  /// **'Send link'**
+  /// **'Send code'**
   String get sendResetLinkButton;
 
   /// No description provided for @resetLinkSentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Link sent'**
+  /// **'Check your inbox'**
   String get resetLinkSentTitle;
 
   /// No description provided for @resetLinkSentBody.
   ///
   /// In en, this message translates to:
-  /// **'If an account exists for {email}, you will receive an email with a link shortly.'**
+  /// **'If an account exists for {email}, you will receive an email shortly. Enter the code from the email here, or open the link in it on your phone.'**
   String resetLinkSentBody(String email);
 
   /// No description provided for @resetPasswordTitle.
@@ -442,6 +442,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get authErrorUnknown;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the email'**
+  String get codeLabel;
+
+  /// No description provided for @confirmCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmCodeButton;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @resendCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send email again'**
+  String get resendCodeButton;
+
+  /// No description provided for @codeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a new email.'**
+  String get codeResent;
+
+  /// No description provided for @codeEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the code.'**
+  String get codeEmptyError;
+
+  /// No description provided for @codeInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'The code consists of 6 to 10 digits.'**
+  String get codeInvalidError;
+
+  /// No description provided for @authErrorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is wrong or has expired. Request a new email if needed.'**
+  String get authErrorInvalidCode;
 }
 
 class _AppLocalizationsDelegate

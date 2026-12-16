@@ -86,6 +86,23 @@ void main() {
       expect(find.text('No plans yet'), findsOneWidget);
     });
 
+    testWidgets('opens the reset screen after entering a reset code', (
+      tester,
+    ) async {
+      await tester.pumpFitnessApp(auth);
+
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'alice@example.com');
+      await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), '123456');
+      await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ResetPasswordScreen), findsOneWidget);
+    });
+
     testWidgets('opens the reset screen from a recovery link', (tester) async {
       await tester.pumpFitnessApp(auth);
 
